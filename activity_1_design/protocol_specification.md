@@ -1,6 +1,22 @@
 # Especificação do protocolo original
 
-Baseada nas figuras 1 a 4 e nas operações descritas nas pp. 1–4 do documento de apoio de Carlos Serrão (novembro de 2024). As pp. 4–7 dão exemplos de concretização manual. Os símbolos seguem a [notação criptográfica](cryptographic_notation.md).
+Baseada nas figuras 1 a 4 e nas operações descritas nas pp. 1–4 do documento de apoio de Carlos Serrão (novembro de 2024). As pp. 4–7 dão exemplos de concretização manual.
+
+## Notação criptográfica
+
+| Símbolos | Significado |
+| --- | --- |
+| `C`, `A`, `A1`, `A2`, `ID(X)` | Controller, Agent genérico, dois Agents e identificador de uma entidade |
+| `K_pub(X)`, `K_priv(X)` | Par de chaves RSA da entidade `X` |
+| `S_store(X)`, `S_session` | Segredo local de armazenamento e segredo de sessão. O PDF usa `S_K` nos dois contextos |
+| `Cert(X, Y)`, `TBS(X, Y)` | Certificado de `X` emitido por `Y` e respetiva parte assinada, com sujeito, emissor, validade e chave pública do sujeito |
+| `CSR(A)`, `CRI(A)` | Pedido de certificação e parte assinada, com versão, sujeito, chave pública e atributos |
+| `Sign(sk, x)`, `Verify(pk, x, sig)` | Assinar os dados `x` com a chave privada e verificar a assinatura com a chave pública |
+| `Enc_asym`, `Dec_asym` | Cifrar com a chave pública do destinatário e decifrar com a sua chave privada |
+| `Enc_sym`, `Dec_sym` | Cifrar e decifrar simetricamente com o segredo como primeiro argumento |
+| `W`, `M_i`, `T_i` | Envelope RSA, mensagem em claro e texto cifrado. O índice `i` tem função descritiva |
+
+O PDF representa a assinatura como operação sobre o digest. `Sign` abstrai o hash e o esquema de codificação próprios da assinatura. O CSR não contém o período de validade que a CA atribui ao certificado. Base64 é apenas a codificação usada no transporte do texto cifrado. [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html#section-7) · [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1) · [RFC 2986](https://www.rfc-editor.org/rfc/rfc2986.html#section-4)
 
 ## Arquitetura do sistema
 
@@ -61,4 +77,19 @@ As operações 1–4 estabelecem as referências de chave pública. As operaçõ
 13. **Agent 1 envia a mensagem cifrada.** Transmite `T_n` ao Agent 2. O PDF descreve a repetição do fluxo para múltiplas mensagens.
 14. **Agent 2 decifra a mensagem.** Aplica `Dec_sym(S_session, T_n)` para recuperar `M_n`. O protocolo exemplifica recuperação de texto e deixa em aberto a deteção de alteração e repetição.
 
-As garantias e as lacunas deste fluxo são discutidas na [análise de segurança](security_analysis.md).
+## Análise de segurança
+
+O modelo admite um adversário de rede capaz de observar, alterar ou repetir tráfego. A assinatura protege os campos assinados do CSR e do certificado. No CSR, prova posse da chave no momento da assinatura, mas um pedido antigo continua verificável. A validação de um certificado depende da origem da raiz, da autorização do sujeito pela CA e da comparação com a identidade esperada pelo Agent. Uma assinatura válida pode persistir depois da expiração ou revogação. A validação deve considerar validade temporal, finalidade e política de revogação. [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html#section-6)
+
+A cifragem das chaves em repouso depende do algoritmo, das permissões e da proteção do segredo de desbloqueio. O transporte RSA protege o segredo de sessão sob as condições do esquema e da chave do destinatário, mas a cifragem com chave pública não prova a identidade do emissor. O fluxo carece de prova de posse mútua ligada à sessão e de confirmação autenticada. Com RSA estático, o comprometimento posterior da chave privada do destinatário põe em risco sessões gravadas. [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html#section-7) · [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html#appendix-E.1)
+
+No exemplo manual, ECB produz blocos cifrados iguais para blocos em claro iguais sob a mesma chave e não autentica os registos. Padding e formato válidos não garantem integridade. O fluxo carece de um mecanismo autenticado para vincular registos à sessão e distinguir uma repetição de um registo legítimo. [NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final)
+
+## Melhorias propostas
+
+- **Confiança e armazenamento.** Provisionar a raiz por via autenticada ou confirmar a impressão digital por canal independente. Autorizar identificadores antes da emissão e definir rotação, revogação, armazenamento cifrado e acesso separado ao material de desbloqueio.
+- **Negociação e autenticação.** Definir parâmetros interoperáveis para OAEP e PSS, usar desafios novos e autenticar uma transcrição canónica com identidades, papéis, versão e contexto. Confirmar a chave antes de aceitar dados e derivar chaves por direção e finalidade com HKDF. [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html) · [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html)
+- **Registos.** Usar AES-GCM com nonces únicos por chave e autenticar o identificador de sessão, a direção e a sequência. Num transporte ordenado, validar o contador esperado e avançar o estado após autenticação. A renovação de chaves deve impedir o reaproveitamento de nonces quando o contador reinicia. [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final)
+- **Sigilo futuro.** Uma alternativa a avaliar é TLS 1.3 com certificados mútuos, acordo efémero autenticado e sem 0-RTT. A eliminação do segredo efémero contribui para o sigilo futuro. A aplicação pode continuar a precisar de detetar operações repetidas entre sessões. [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html)
+
+A implementação distingue a [V1](../activity_3_python/protocol_format.md), que reproduz o exemplo, e a [V2](../activity_3_python/docs/v2/specification.md), que implementa parte destas propostas.

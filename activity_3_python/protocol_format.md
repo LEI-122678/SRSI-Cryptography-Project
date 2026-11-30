@@ -23,4 +23,12 @@ Os certificados e CSR têm um limite binário de 4096 bytes por campo. O conteú
 - **Dados de aplicação.** Agent2 envia `ENCRYPTED_MESSAGE`, Agent1 recebe e pode responder com outro `ENCRYPTED_MESSAGE`. O padrão repete-se, com alternância de turnos. Cada receção exige o identificador da sessão em curso. O conteúdo é apresentado no terminal só após decifragem, remoção do padding e descodificação UTF-8.
 - **Encerramento.** Quem tem o turno de enviar pode enviar `DISCONNECT`. O par confirma com `DISCONNECT` e os dois lados fecham a ligação. Um erro de estado, formato, transporte ou estabelecimento da sessão encerra a ligação direta. O par recebe apenas o efeito do fecho, sem diagnóstico detalhado de RSA.
 
-A camada TCP não interpreta os algoritmos de sessão. As mensagens de controlo definem o fluxo. A cifragem de aplicação está em `v1/messaging.py`. Consultar as [limitações da V1](security_observations.md).
+A camada TCP não interpreta os algoritmos de sessão. As mensagens de controlo definem o fluxo e a cifragem de aplicação está em `v1/messaging.py`.
+
+## Segurança da V1
+
+- **Confiança e X.509.** O Agent compara a raiz recebida com a previamente provisionada. O Controller verifica a assinatura do CSR e associa o nome permitido à primeira chave registada. A autorização do primeiro requerente fica em aberto. O Agent valida assinatura, emissor, identidade, datas e extensões. A negociação carece de prova de posse mútua, confirmação autenticada e verificação de revogação. [RFC 2986](https://www.rfc-editor.org/rfc/rfc2986.html#section-4) · [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html#section-6)
+- **Sessão e registos.** Uma falha de recuperação RSA provoca fecho e registo genérico, sem diagnóstico ao par. A recuperação ou o padding válido não confirmam a chave nem o remetente. O transporte RSA estático carece de sigilo futuro. ECB revela padrões e carece de autenticação e proteção contra repetição. O identificador de sessão e a alternância de turnos validam contexto e estado sem vínculo criptográfico. [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.2) · [NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final)
+- **Material local.** O laboratório usa IPv4 de loopback, dados fictícios e diretórios separados sob a mesma conta. As chaves RSA estão em PEM PKCS#8 cifrado com `BestAvailableEncryption`. A CLI usa `getpass` e a demonstração entrega frases-passe por pipes anónimos. As chaves de sessão ficam em memória durante o diálogo e podem existir cópias transitórias. O estado local em `runtime/` fica fora do Git e da exportação. [Guia V1](implementation_guide.md)
+
+A [V2](docs/v2/threat_model.md) descreve os controlos adicionais e as limitações remanescentes.

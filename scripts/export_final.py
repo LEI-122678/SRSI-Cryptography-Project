@@ -1,4 +1,4 @@
-"""Export and verify the tracked and unignored academic deliverables."""
+"""Export and verify the academic deliverables listed in the Git index."""
 
 import argparse
 import subprocess
@@ -11,12 +11,11 @@ ROOT_FILES = {".gitignore", "README.md", "requirements.txt"}
 DIRECTORIES = {"activity_1_design", "activity_2_openssl", "activity_3_python", "docs", "experiments", "scripts"}
 EXTENSIONS = {".cnf", ".cs", ".csv", ".ini", ".json", ".jsonl", ".md", ".mmd", ".pdf", ".png", ".ps1", ".py", ".svg", ".txt"}
 EXCLUDED = {"runtime", "private", "secrets", "credentials", "sensitive", "work", "outputs", "__pycache__", "venv"}
-INVENTORY = Path("docs/COMMIT_CANDIDATES.txt")
 
 
 def eligible_files() -> list[Path]:
     listing = subprocess.check_output(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+        ["git", "ls-files", "-z", "--cached"],
         cwd=ROOT,
     )
     files = sorted({Path(name) for name in listing.decode("utf-8").split("\0") if name}, key=Path.as_posix)
@@ -42,9 +41,6 @@ def main() -> None:
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     files = eligible_files()
-    listed = (ROOT / INVENTORY).read_text(encoding="utf-8").splitlines()
-    if listed != [path.as_posix() for path in files]:
-        raise ValueError("The reviewed delivery inventory is out of date")
     expected = snapshot(files)
     if not args.verify:
         with ZipFile(args.archive, "x", compression=ZIP_DEFLATED) as archive:

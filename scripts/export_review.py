@@ -8,8 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 PHASE2 = Path("activity_2_openssl")
 PHASE2_FILES = (
-    "README.md", "implementation_guide.md", "validation_results.md",
-    "security_observations.md", "openssl.cnf", "scripts/Common.ps1",
+    "README.md", "implementation_guide.md", "openssl.cnf", "scripts/Common.ps1",
     "scripts/Pki.ps1", "scripts/Session.ps1", "scripts/Validation.ps1",
     "scripts/run_demo.ps1", "scripts/OpenSslAes.cs", "evidence/reproducibility.txt",
 )

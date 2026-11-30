@@ -10,7 +10,7 @@ from export_review import ROOT, RUN_NAME, public_runs, snapshot, validate_archiv
 ACTIVITY = Path("activity_3_python")
 FILES = (
     "README.md", "implementation_guide.md", "protocol_format.md",
-    "security_observations.md", "validation_results.md", "pytest.ini",
+    "validation_results.md", "pytest.ini",
     "scripts/run_demo.ps1", "scripts/run_tests.ps1",
     "src/agent.py", "src/controller.py", "src/demo.py", "src/run_tests.py",
     "src/common/certificates.py", "src/common/cli.py", "src/common/crypto_utils.py",
