@@ -16,6 +16,6 @@ O ZIP integral reúne as três atividades, os resultados públicos das experiên
 
 Inventários verificados na preparação da entrega. ZIP Python, 150 ficheiros. ZIP de experiências, 59 ficheiros. ZIP integral, 279 ficheiros e 251 ligações relativas Markdown resolvidas. Os ZIP temáticos devem ser extraídos na mesma raiz quando usados em conjunto. O ZIP integral contém também os destinos da documentação transversal.
 
-Para repetir a validação, extrair o ZIP integral e seguir o [README](../README.md). Para uma auditoria dos artefactos locais, executar `python scripts/export_final.py outputs/SRSI-Cryptography-Project-final-review.zip --verify` na raiz do repositório original. A exportação deriva o inventário elegível do Git e verifica o inventário, o CRC e a igualdade dos bytes. [Código de exportação](../scripts/export_final.py)
+Para repetir a validação, extrair o ZIP integral e seguir as instruções do README que o acompanha. Na Fase 7, a verificação do ZIP local usou `python scripts/export_final.py outputs/SRSI-Cryptography-Project-final-review.zip --verify` sobre o estado do projeto nessa fase. A exportação deriva o inventário elegível do Git e verifica o inventário, o CRC e a igualdade dos bytes. [Código de exportação](../scripts/export_final.py)
 
-O repositório está sem commits, ficheiros preparados no índice e remotos configurados. A entrega termina nesta revisão local.
+A revisão da Fase 7 foi concluída em ambiente local. A publicação posterior e as verificações do repositório constam do [registo de progresso](PROGRESS.md).
