@@ -1,19 +1,5 @@
-run-20261130T140923Z-d8870ec3 : 22 PASS; verificação de frases-passe e chaves nas evidências públicas concluída.
+run-20261130T140923Z-d8870ec3 : 22 PASS.
 N05 pkeyutl exit=0; saída não vazia: True; coincide com o segredo: False
-run-20261130T140951Z-8efa8338 : 22 PASS; verificação de frases-passe e chaves nas evidências públicas concluída.
+run-20261130T140951Z-8efa8338 : 22 PASS.
 N05 pkeyutl exit=0; saída não vazia: True; coincide com o segredo: False
 As duas execuções usaram chaves de sessão diferentes e pares RSA novos para as três entidades.
-.gitignore:38:runtime/	activity_2_openssl/runtime/run-20261130T140923Z-d8870ec3/Controller/private/controller.key
-.gitignore:38:runtime/	activity_2_openssl/runtime/run-20261130T140923Z-d8870ec3/Agent1/private/agent.key
-.gitignore:38:runtime/	activity_2_openssl/runtime/run-20261130T140923Z-d8870ec3/Agent2/private/agent.key
-.gitignore:38:runtime/	activity_2_openssl/runtime/run-20261130T140923Z-d8870ec3/Agent1/private/session.key
-.gitignore:38:runtime/	activity_2_openssl/runtime/run-20261130T140923Z-d8870ec3/Agent2/private/session.key
-.gitignore:38:runtime/	activity_2_openssl/runtime/run-20261130T140923Z-d8870ec3/Agent2/private/passphrase.txt
-.gitignore:38:runtime/	activity_2_openssl/runtime/run-20261130T140923Z-d8870ec3/exchange/session.key.enc
-.gitignore:38:runtime/	activity_2_openssl/runtime/run-20261130T140923Z-d8870ec3/validation/private/wrong-passphrase.txt
-.gitignore:24:*.tmp	activity_2_openssl/lab.tmp
-.gitignore:59:/activity_2_openssl/evidence/**/sensitive/	activity_2_openssl/evidence/run-20261130T140923Z-d8870ec3/sensitive/detail.txt
-.gitignore:22:/work/	work/phase3-audit.ps1
-git check-ignore: 11 caminhos ignorados e 11 públicos.
-SHA-256 do PDF original: 8476214A0721184E307E74887A33A16D6891AAB523641F0CB6336DE7E1857697
-Atividade 3: apenas marcadores. Git: sem commits, remotos ou ficheiros no índice.

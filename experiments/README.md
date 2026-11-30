@@ -26,10 +26,16 @@ Os PDFs são vetoriais e os PNG têm 300 dpi. Para LaTeX, usar os PDF com `graph
 
 ## Reproduzir
 
-Executar na raiz, com a `.venv` da Atividade 3. Para reproduzir a partir dos ZIP, extrair a revisão da Atividade 3 e o ZIP de experiências com a mesma raiz. A produção das figuras usa Matplotlib 3.10.8. Nesta campanha foi usado um interpretador local que já o tinha instalado. Para instalar a dependência de desenho separadamente, usar `experiments/requirements-figures.txt` com o interpretador escolhido.
+Os comandos abaixo partem de um clone do GitHub e usam PowerShell no Windows. A configuração da aplicação está no [README principal](../README.md#instalar-e-executar). A lista de dependências das figuras fixa Matplotlib 3.10.8.
 
 ```powershell
-& ./experiments/scripts/run_campaign.ps1 -FigurePython 'C:/caminho/para/python.exe'
+git clone https://github.com/LEI-122678/SRSI-Cryptography-Project.git
+Set-Location SRSI-Cryptography-Project
+python -m venv .venv
+& ./.venv/Scripts/python.exe -m pip install -r requirements.txt -r experiments/requirements-figures.txt
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File experiments/scripts/run_campaign.ps1
 ```
 
-Sem `-FigurePython`, o script usa a `.venv` também para os gráficos. Para executar partes individuais, usar `campaign.py --only security`, `--only micro`, `--only tcp` ou `--only performance`. Os ensaios parciais criam novos diretórios e produzem CSV individuais. `process_results.py <run>` e `figures.py <run>` esperam uma campanha completa. `regression.py <run>` executa pytest separado das amostras de desempenho. Os ficheiros brutos de processos e as chaves ficam em `runtime/`, ignorado pelo Git.
+A campanha cria um novo identificador de execução e usa a `.venv` também para os gráficos. O parâmetro opcional `-FigurePython` seleciona outro interpretador com Matplotlib instalado. Para executar partes individuais, chamar `experiments/scripts/campaign.py` com o interpretador da `.venv` e escolher `--only security`, `--only micro`, `--only tcp` ou `--only performance`. Os ensaios parciais criam novos diretórios e produzem CSV individuais.
+
+`process_results.py <run>` e `figures.py <run>` esperam os dados de uma campanha completa. Para reconstruir as tabelas históricas, usar uma cópia com os dados brutos e sem as pastas de saída derivada do identificador em causa. `regression.py <run>` executa pytest separadamente das medições de desempenho. Para executar apenas os ensaios complementares, usar `& ./.venv/Scripts/python.exe experiments/scripts/supplement.py`. Os ficheiros brutos dos processos e as chaves ficam em `runtime/`.

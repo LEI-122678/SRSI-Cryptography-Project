@@ -6,6 +6,3 @@ Seis chaves RSA distintas na V1, sem coincidências com as 6 chaves públicas do
 Dois identificadores de sessão distintos. O mesmo texto fictício teve textos cifrados ECB distintos nas duas sessões.
 As frases-passe automatizadas foram entregues por pipes anónimos. Os diretórios das duas demonstrações só têm os três PEM RSA cifrados como ficheiros .key.
 test-20261130T143449Z-3a27d2ea: 57 PASS, 0 FAIL.
-Git check-ignore: 10 caminhos sensíveis ou de trabalho ignorados e 6 públicos elegíveis.
-SHA-256 do PDF original: 8476214A0721184E307E74887A33A16D6891AAB523641F0CB6336DE7E1857697
-Repositório sem commits, remotos ou entradas no índice.

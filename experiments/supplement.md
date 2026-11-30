@@ -1,4 +1,4 @@
-# Complementos experimentais da Fase 7
+# Experiências complementares de segurança
 
 Execução `run-20261130T155954Z-2e6a6405`, em Windows, com Python 3.14.3 e `cryptography` 50.0.2. Todas as chaves e os textos foram gerados para o laboratório. Os ficheiros originais E03, E04, E05 e as 33 874 medições mantêm-se como conjuntos distintos.
 

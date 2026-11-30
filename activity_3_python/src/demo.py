@@ -1,4 +1,4 @@
-"""Run the three V1 roles as independent loopback processes."""
+"""Run the three V1 or V2 roles as independent loopback processes."""
 
 import argparse
 import hashlib

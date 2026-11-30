@@ -7,5 +7,3 @@ Sessões distintas e texto cifrado distinto para a mesma mensagem fictícia. Seq
 test-v1-20261130T150120Z-8df03b06: 57 PASS, 0 FAIL.
 test-v2-20261130T150120Z-e9a60006: 47 PASS, 0 FAIL.
 test-all-20261130T150120Z-ff4528f6: 104 PASS, 0 FAIL.
-Git: 5 caminhos ignorados e 3 elegíveis. Sem commits, entradas no índice ou remotos.
-Evidências verificadas quanto a cabeçalhos de chave privada e campos sensíveis.
