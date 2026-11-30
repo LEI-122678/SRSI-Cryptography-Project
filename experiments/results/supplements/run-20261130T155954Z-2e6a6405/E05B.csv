@@ -1,0 +1,9 @@
+experiment,version,role,scenario,outcome,exit,handshake,secret_recovery,application_delivery
+E05B,V1,Agent1,wrong_password,key_unlock_rejected,1,not_started,not_reached,False
+E05B,V1,Agent1,mismatched_key,key_certificate_mismatch,1,not_started,not_reached,False
+E05B,V1,Agent2,wrong_password,key_unlock_rejected,1,not_started,not_reached,False
+E05B,V1,Agent2,mismatched_key,key_certificate_mismatch,1,not_started,not_reached,False
+E05B,V2,Agent1,wrong_password,key_unlock_rejected,1,not_started,not_reached,False
+E05B,V2,Agent1,mismatched_key,key_certificate_mismatch,1,not_started,not_reached,False
+E05B,V2,Agent2,wrong_password,key_unlock_rejected,1,not_started,not_reached,False
+E05B,V2,Agent2,mismatched_key,key_certificate_mismatch,1,not_started,not_reached,False

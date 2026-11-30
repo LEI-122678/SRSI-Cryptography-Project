@@ -1,0 +1,2 @@
+pytest original: 57 V1 PASS, 47 V2 PASS, exit 0.
+python -m pytest -c pytest.ini -q --tb=no -p no:cacheprovider --basetemp <runtime>/temp --junitxml <runtime>/pytest.xml

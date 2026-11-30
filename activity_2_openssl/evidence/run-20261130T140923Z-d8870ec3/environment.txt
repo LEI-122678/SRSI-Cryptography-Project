@@ -1,0 +1,5 @@
+OpenSSL 4.0.3 29 Sep 2026 (Library: OpenSSL 4.0.3 29 Sep 2026)
+CLI: C:\Program Files\OpenSSL-Win64\bin\openssl.exe
+PowerShell: 5.1.26100.10068
+UTC: 2026-11-30T14:09:23.7662563Z
+EVP: C:\Program Files\OpenSSL-Win64\bin\libcrypto-4-x64.dll

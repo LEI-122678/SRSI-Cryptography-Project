@@ -1,0 +1,10 @@
+block
+    columns 3
+    space C["Controller"] space
+    space:3
+    A1["Agent 1"] space A2["Agent 2"]
+    C -- "Registo" <--> A1
+    C -- "Registo" <--> A2
+    A1 -- "Mensagens" <--> A2
+    classDef domain fill:#f0f5fa,stroke:#274c6b,color:#14253a,stroke-width:1.5px
+    class C,A1,A2 domain

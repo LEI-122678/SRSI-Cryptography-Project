@@ -1,0 +1,14 @@
+---
+config:
+  look: classic
+  themeCSS: ".actor { filter: none !important; } .messageText { paint-order: stroke fill; stroke: #fff !important; stroke-width: 6px; stroke-linejoin: round; }"
+  sequence:
+    messageMargin: 30
+---
+sequenceDiagram
+    participant C as Controller
+    C->>C: 1. Gerar par RSA K_pub(C), K_priv(C)
+    C->>C: 2. Cifrar K_priv(C) com S_store(C)
+    C->>C: 3. Guardar a chave privada cifrada
+    C->>C: 4. Gerar Cert(C, C) e assinar com K_priv(C)
+    C->>C: 5. Guardar e disponibilizar Cert(C, C)

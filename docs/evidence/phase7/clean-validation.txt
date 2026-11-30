@@ -1,0 +1,52 @@
+Validação final, 30-11-2026, Windows
+Python 3.14.3 | cryptography 50.0.2 | pytest 9.2.0 | Matplotlib 3.10.8
+OpenSSL 4.0.3 | Windows PowerShell 5.1.26100.10068 | Git 2.45.1.windows.1
+
+Criada uma .venv nova na cópia de validação, sem reutilizar o runtime original.
+python -m pip install -r requirements.txt -r experiments/requirements-figures.txt
+python -m pip check
+No broken requirements found. Exit 0.
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File activity_2_openssl/scripts/run_demo.ps1
+run-20261130T160147Z-df6550fb. 22 PASS. Exit 0.
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File activity_3_python/scripts/run_demo.ps1 -Protocol v1
+run-20261130T160150Z-714baa7e. 10 PASS. Exit 0.
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File activity_3_python/scripts/run_demo.ps1
+V2 por omissão. run-20261130T160152Z-1d672669. 13 PASS. Exit 0.
+
+python activity_3_python/src/run_tests.py --suite v1
+test-v1-20261130T160154Z-7b7876dc. 57 PASS, 0 FAIL. Exit 0.
+
+python activity_3_python/src/run_tests.py --suite v2
+test-v2-20261130T160209Z-f3f80745. 47 PASS, 0 FAIL. Exit 0.
+
+python -m pytest experiments/tests/test_statistics.py -q -p no:cacheprovider --basetemp experiments/runtime/phase7-stats
+4 passed in 0.03s. Exit 0.
+
+python -m pytest experiments/tests/test_supplement.py -q -p no:cacheprovider --basetemp experiments/runtime/phase7-extra
+3 passed, 5 errors in 0.61s. Exit 1. Faltava o diretório pai de --basetemp.
+
+Criado experiments/runtime e repetido o comando com outro diretório temporário.
+python -m pytest -q experiments/tests/test_supplement.py --basetemp=experiments/runtime/phase7-retry
+8 passed in 6.48s. Exit 0.
+
+python experiments/scripts/process_results.py run-20261130T151517Z-1502bb63
+95 statistical groups; 45 comparisons; 11 experiments. Exit 0.
+As três tabelas CSV e a matriz Markdown reconstruídas têm SHA-256 idêntico ao histórico.
+
+python experiments/scripts/figures.py run-20261130T151517Z-1502bb63
+Matplotlib 3.10.8: 8 PNG e 8 PDF. Exit 0. Oito figuras inspecionadas.
+
+python experiments/scripts/audit_run.py run-20261130T151517Z-1502bb63
+Exit 1 na etapa de auditoria de processos. A cópia limpa excluía o runtime do ensaio anterior.
+Usou-se uma campanha nova para reproduzir também a auditoria de processos.
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File experiments/scripts/run_campaign.ps1
+run-20261130T160525Z-42732cdc. 33 874 medições em 95 grupos, 231 linhas E01–E11.
+45 comparações, 8 PNG e 8 PDF. Estatísticas conferidas de forma independente.
+Quatro demonstrações de processos com fecho e reapertura de portas.
+Regressão após campanha: 57 V1 PASS, 47 V2 PASS. Exit 0.
+
+Ficheiros adjacentes: resultados CSV sanitizados dos cinco ensaios e das quatro demonstrações auditadas durante a campanha de reprodução. Os nomes de evidências detalhadas dentro dos CSV referem-se à execução local.

@@ -1,0 +1,55 @@
+Python 3.14.3
+cryptography 50.0.2
+pytest 9.2.0
+Comando: python -m pytest -c pytest.ini -q --tb=no -p no:cacheprovider tests/v2 --basetemp runtime/test-v2-20261130T145958Z-df05f523/temp --junitxml runtime/test-v2-20261130T145958Z-df05f523/pytest.xml
+Exit: 0
+Total: 44
+PASS: 44
+FAIL: 0
+V1: 0 (0 PASS, 0 FAIL), unit: 0, integration: 0, negative: 0.
+V2: 44 (44 PASS, 0 FAIL), unit: 38, integration: 6, negative: 28.
+
+PASS tests.v2.test_v2_crypto::test_canonical_serialization
+PASS tests.v2.test_v2_crypto::test_pss_signature_verifies
+PASS tests.v2.test_v2_crypto::test_negative_pss_binding[signature]
+PASS tests.v2.test_v2_crypto::test_negative_pss_binding[challenge]
+PASS tests.v2.test_v2_crypto::test_negative_pss_binding[previous-session]
+PASS tests.v2.test_v2_crypto::test_negative_pss_binding[envelope]
+PASS tests.v2.test_v2_crypto::test_negative_pss_binding[role]
+PASS tests.v2.test_v2_crypto::test_oaep_master_round_trip
+PASS tests.v2.test_v2_crypto::test_negative_oaep[envelope]
+PASS tests.v2.test_v2_crypto::test_negative_oaep[label]
+PASS tests.v2.test_v2_crypto::test_rfc5869_hkdf_vector
+PASS tests.v2.test_v2_crypto::test_schedule_separates_each_direction_and_purpose
+PASS tests.v2.test_v2_crypto::test_hmac_confirmation
+PASS tests.v2.test_v2_crypto::test_negative_hmac_confirmation[tag]
+PASS tests.v2.test_v2_crypto::test_negative_hmac_confirmation[role]
+PASS tests.v2.test_v2_crypto::test_negative_hmac_confirmation[transcript]
+PASS tests.v2.test_v2_crypto::test_negative_hmac_confirmation[key]
+PASS tests.v2.test_v2_crypto::test_known_aes128_gcm_empty_vector
+PASS tests.v2.test_v2_crypto::test_authorization_is_idempotent_and_public_spki_is_required
+PASS tests.v2.test_v2_integration::test_two_independent_sessions_in_three_processes
+PASS tests.v2.test_v2_integration::test_negative_unauthorized_registrations_and_v1_downgrade
+PASS tests.v2.test_v2_integration::test_negative_peer_process_closes_without_application[legacy]
+PASS tests.v2.test_v2_integration::test_negative_peer_process_closes_without_application[invalid-certificate]
+PASS tests.v2.test_v2_integration::test_negative_peer_process_closes_without_application[premature-application]
+PASS tests.v2.test_v2_integration::test_negative_peer_process_closes_without_application[wrong-confirmation]
+PASS tests.v2.test_v2_records::test_gcm_both_directions[empty]
+PASS tests.v2.test_v2_records::test_gcm_both_directions[short]
+PASS tests.v2.test_v2_records::test_gcm_both_directions[utf8]
+PASS tests.v2.test_v2_records::test_gcm_both_directions[maximum]
+PASS tests.v2.test_v2_records::test_nonce_construction_and_bound
+PASS tests.v2.test_v2_records::test_negative_record_does_not_advance_counter[ciphertext]
+PASS tests.v2.test_v2_records::test_negative_record_does_not_advance_counter[tag]
+PASS tests.v2.test_v2_records::test_negative_record_does_not_advance_counter[aad]
+PASS tests.v2.test_v2_records::test_negative_record_does_not_advance_counter[sequence]
+PASS tests.v2.test_v2_records::test_negative_record_does_not_advance_counter[session]
+PASS tests.v2.test_v2_records::test_negative_record_does_not_advance_counter[direction]
+PASS tests.v2.test_v2_records::test_aad_is_canonical_and_contains_context
+PASS tests.v2.test_v2_records::test_negative_repeated_record
+PASS tests.v2.test_v2_records::test_negative_tampered_close_and_genuine_acknowledgement
+PASS tests.v2.test_v2_records::test_counter_limit_reserves_close_and_prevents_overflow
+PASS tests.v2.test_v2_records::test_negative_unexpected_state_on_wire
+PASS tests.v2.test_v2_records::test_negative_noninteger_sequence[True]
+PASS tests.v2.test_v2_records::test_negative_noninteger_sequence[0]
+PASS tests.v2.test_v2_records::test_negative_noninteger_sequence[1.0]

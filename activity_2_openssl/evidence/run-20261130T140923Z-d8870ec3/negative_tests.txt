@@ -1,0 +1,22 @@
+N01 pkey exit=1; chave não desbloqueada
+N02 Com a própria raiz exit=0; com a raiz do Controller exit=2; CN=Agent1
+error 20 at 0 depth lookup: unable to get local issuer certificate
+error runtime/run-20261130T140923Z-d8870ec3/validation/other-agent.crt: verification failed
+N03 Leitura exit=0; verificação da assinatura exit=2; CN=Agent1
+error 7 at 0 depth lookup: certificate signature failure
+error runtime/run-20261130T140923Z-d8870ec3/validation/tampered-agent.crt: verification failed
+A0570000:error:0200008A:rsa routines:RSA_padding_check_PKCS1_type_1:invalid padding:crypto\rsa\rsa_pk1.c:78:
+A0570000:error:02000072:rsa routines:rsa_ossl_public_decrypt:padding check failed:crypto\rsa\rsa_ossl.c:793:
+A0570000:error:1C880004:Provider routines:rsa_verify_directly:RSA lib:providers\implementations\signature\rsa_sig.c:1071:
+A0570000:error:06880006:asn1 encoding routines:ASN1_item_verify_ctx:EVP lib:crypto\asn1\a_verify.c:220:
+N04 Leitura exit=0; verificação da assinatura exit=1; Warning: CSR self-signature does not match the contents
+Certificate request self-signature verify failure
+88590000:error:0200008A:rsa routines:RSA_padding_check_PKCS1_type_1:invalid padding:crypto\rsa\rsa_pk1.c:78:
+88590000:error:02000072:rsa routines:rsa_ossl_public_decrypt:padding check failed:crypto\rsa\rsa_ossl.c:793:
+88590000:error:1C880004:Provider routines:rsa_verify_directly:RSA lib:providers\implementations\signature\rsa_sig.c:1071:
+88590000:error:06880006:asn1 encoding routines:ASN1_item_verify_ctx:EVP lib:crypto\asn1\a_verify.c:220:
+88590000:error:0200008A:rsa routines:RSA_padding_check_PKCS1_type_1:invalid padding:crypto\rsa\rsa_pk1.c:78:
+88590000:error:02000072:rsa routines:rsa_ossl_public_decrypt:padding check failed:crypto\rsa\rsa_ossl.c:793:
+88590000:error:1C880004:Provider routines:rsa_verify_directly:RSA lib:providers\implementations\signature\rsa_sig.c:1071:
+88590000:error:06880006:asn1 encoding routines:ASN1_item_verify_ctx:EVP lib:crypto\asn1\a_verify.c:220:
+N05 pkeyutl exit=0; saída não vazia: True; coincide com o segredo: False

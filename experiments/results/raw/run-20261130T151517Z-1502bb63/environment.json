@@ -1,0 +1,13 @@
+{
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.3",
+  "cryptography": "50.0.2",
+  "pytest": "9.2.0",
+  "openssl_backend": "OpenSSL 4.0.3 29 Sep 2026",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "logical_cpus": 20,
+  "ram_bytes": 16876888064,
+  "network": "IPv4 127.0.0.1 TCP; dynamic local ports",
+  "conditions": "Single campaign, alternating versions; no CPU affinity or external traffic.",
+  "timer": "perf_counter_ns"
+}

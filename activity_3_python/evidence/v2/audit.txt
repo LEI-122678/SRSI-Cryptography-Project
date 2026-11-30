@@ -1,0 +1,11 @@
+Preservação: 93 ficheiros históricos verificados byte a byte pelo SHA-256.
+SHA-256 do PDF original: 8476214a0721184e307e74887a33a16d6891aab523641f0cb6336de7e1857697.
+run-20261130T150120Z-c5ce065b: PASS. 13 verificações. 1.536 s. PID Controller/Agent1/Agent2: [36328, 9676, 12144].
+run-20261130T150122Z-2d194f6c: PASS. 13 verificações. 1.188 s. PID Controller/Agent1/Agent2: [21948, 21304, 20732].
+Seis RSA novos. Comparação de chaves públicas com 21 chaves locais das fases anteriores.
+Sessões distintas e texto cifrado distinto para a mesma mensagem fictícia. Sequências 0, 1, 2 por direção.
+test-v1-20261130T150120Z-8df03b06: 57 PASS, 0 FAIL.
+test-v2-20261130T150120Z-e9a60006: 47 PASS, 0 FAIL.
+test-all-20261130T150120Z-ff4528f6: 104 PASS, 0 FAIL.
+Git: 5 caminhos ignorados e 3 elegíveis. Sem commits, entradas no índice ou remotos.
+Evidências verificadas quanto a cabeçalhos de chave privada e campos sensíveis.

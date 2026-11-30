@@ -1,0 +1,15 @@
+# Modelo de ameaças e comparação conceptual
+
+Assume-se que um interveniente no canal TCP consegue observar, atrasar, repetir, alterar, substituir e interromper tráfego. A confiança parte do Controller, das chaves privadas, do provisionamento da raiz e da associação SPKI administrativa. O modelo considera como segredos o material RSA privado, frases-passe, segredo mestre e chaves derivadas. A aplicação procura proteger a identidade dos pares na sessão, a confidencialidade e integridade do texto e a ordem autenticada dos registos.
+
+- **Registo.** Na V1 o primeiro pedido válido para um CN permitido pode fixar a chave. A V2 verifica primeiro uma entrada provisionada administrativamente e rejeita chaves diferentes. A qualidade do canal usado para confirmar a impressão digital e a identidade continua a determinar a autorização do primeiro registo.
+- **Autenticação.** A V1 valida o certificado. A V2 também valida assinaturas do transcript atual e confirma o segredo em ambos os sentidos. Os papéis, desafios, suite e envelope estão ligados à sessão. O fecho autenticado evita interpretar EOF como conclusão aprovada.
+- **Confidencialidade e integridade.** A V1 usa ECB e transporte RSA PKCS#1 v1.5. A V2 usa OAEP, HKDF e AES-GCM com chaves por direção, AAD e contadores autenticados. A proteção de replay aplica-se a registos de uma sessão e ao contexto de negociação. A aplicação ainda pode repetir uma ação legítima em sessões diferentes.
+- **Disponibilidade e metadados.** TCP, comprimentos, direções, ritmo, identidade pública nos certificados e fechos continuam observáveis. Um interveniente pode impedir ligações ou interromper sessões. Os limites e timeouts reduzem o trabalho por ligação.
+
+## Limitações remanescentes
+
+- **Sigilo futuro.** RSA-OAEP não oferece forward secrecy. O compromisso posterior da chave privada RSA de Agent2 pode permitir recuperar o segredo mestre de uma negociação gravada e as chaves derivadas. A V2 mantém o transporte RSA para proximidade ao exercício. [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017)
+- **Comprometimento e revogação.** O compromisso da CA compromete a emissão e a confiança. O compromisso de uma chave de Agent permite personificar essa identidade enquanto for confiada. O exercício não consulta CRL ou OCSP e não implementa rotação ou revogação administrativa remota. Para substituição são necessários um procedimento local autenticado e nova configuração de confiança conforme o caso.
+- **Armazenamento e isolamento.** Os PEM persistentes são cifrados e o registo local deve ser protegido por permissões administrativas. Os três processos do laboratório correm sob a mesma conta do sistema operativo. Separar pastas não isola permissões. A raiz e as autorizações precisam de integridade local. As frases-passe de demonstração circulam por stdin anónimo.
+- **Memória e revisão.** Python e a biblioteca podem reter cópias transitórias de segredos. A implementação não oferece eliminação de memória garantida, auditoria criptográfica formal, garantia absoluta de segurança ou prontidão para produção.

@@ -1,0 +1,24 @@
+---
+config:
+  look: classic
+  themeCSS: ".actor { filter: none !important; } .messageText { paint-order: stroke fill; stroke: #fff !important; stroke-width: 6px; stroke-linejoin: round; }"
+  sequence:
+    messageMargin: 30
+---
+sequenceDiagram
+    participant A1 as Agent 1
+    participant A2 as Agent 2
+    A1->>A2: 1. Enviar Cert(A1, C)
+    A2->>A1: 2. Enviar Cert(A2, C)
+    A1->>A1: 3. Validar Cert(A2, C) com K_pub(C)
+    A2->>A2: 4. Validar Cert(A1, C) com K_pub(C)
+    A1->>A1: 5. Gerar S_session aleatória
+    A1->>A1: 6. W = Enc_asym(K_pub(A2), S_session)
+    A1->>A2: 7. Enviar W
+    A2->>A2: 8. S_session = Dec_asym(K_priv(A2), W)
+    A2->>A2: 9. T_1 = Enc_sym(S_session, M_1)
+    A2->>A1: 10. Enviar T_1
+    A1->>A1: 11. M_1 = Dec_sym(S_session, T_1)
+    A1->>A1: 12. T_n = Enc_sym(S_session, M_n)
+    A1->>A2: 13. Enviar T_n
+    A2->>A2: 14. M_n = Dec_sym(S_session, T_n)

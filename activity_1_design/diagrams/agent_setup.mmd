@@ -1,0 +1,19 @@
+---
+config:
+  look: classic
+  themeCSS: ".actor { filter: none !important; } .messageText { paint-order: stroke fill; stroke: #fff !important; stroke-width: 6px; stroke-linejoin: round; }"
+  sequence:
+    messageMargin: 30
+---
+sequenceDiagram
+    participant A as Agent
+    participant C as Controller
+    A->>A: 1. Gerar par RSA K_pub(A), K_priv(A)
+    A->>A: 2. Cifrar K_priv(A) com S_store(A)
+    A->>A: 3. Guardar a chave privada cifrada
+    A->>A: 4. Criar CSR(A) e assinar com K_priv(A)
+    A->>C: 5. Enviar CSR(A)
+    C->>C: 6. Verificar CSR(A) com K_pub(A)<br/>e extrair essa chave
+    C->>C: 7. Assinar Cert(A, C) com K_priv(C)<br/>e guardar o certificado
+    C->>A: 8. Enviar Cert(A, C) e Cert(C, C)
+    A->>A: 9. Guardar os dois certificados

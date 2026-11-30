@@ -1,0 +1,24 @@
+---
+config:
+  look: classic
+  themeCSS: ".actor { filter: none !important; } .messageText { paint-order: stroke fill; stroke: #fff !important; stroke-width: 6px; stroke-linejoin: round; }"
+  sequence:
+    messageMargin: 27
+---
+sequenceDiagram
+    participant A as Agent1
+    participant B as Agent2
+    A->>B: CLIENT_HELLO com sessão, cert. e desafio
+    B->>B: Validar certificado e gerar desafio
+    B->>A: SERVER_HELLO com cert. e desafio
+    A->>A: Validar certificado e construir T0
+    A->>A: Cifrar segredo com OAEP e assinar T
+    A->>B: CLIENT_AUTH com envelope e assinatura
+    B->>B: Verificar PSS e abrir envelope OAEP
+    B->>A: SERVER_AUTH com assinatura de T
+    A->>A: Verificar PSS
+    Note over A,B: Derivar chaves e nonces com HKDF e F
+    A->>B: CLIENT_FINISH com HMAC do Agent1
+    B->>B: Validar confirmação de Agent1
+    B->>A: SERVER_FINISH com HMAC do Agent2
+    A->>A: Validar confirmação e abrir aplicação

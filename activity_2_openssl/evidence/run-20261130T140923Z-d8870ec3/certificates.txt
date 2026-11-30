@@ -1,0 +1,46 @@
+PKCS#8 do Controller: PBES2, PBKDF2/hmacWithSHA256, 2048 iterações, AES-256-CBC.
+[Controller] RSA 2048 / SHA-256 esperado; validade observada: 1825 dias
+subject=CN=Controller
+issuer=CN=Controller
+serial=1000
+notBefore=2026-11-30 14:09:24Z
+notAfter=2031-11-29 14:09:24Z
+sha256 Fingerprint=A3:10:59:2A:95:7D:09:4C:21:E0:CF:23:F9:F9:14:8C:E2:3F:8E:22:CA:89:06:5E:A7:94:73:EE:79:F5:97:85
+X509v3 Basic Constraints: critical
+    CA:TRUE, pathlen:0
+X509v3 Key Usage: critical
+    Certificate Sign, CRL Sign
+X509v3 Subject Key Identifier: 
+    1D:55:FE:19:A7:FE:8F:90:4B:E1:9F:B2:21:B2:60:E0:A6:90:48:E1
+X509v3 Authority Key Identifier: 
+    1D:55:FE:19:A7:FE:8F:90:4B:E1:9F:B2:21:B2:60:E0:A6:90:48:E1
+[Agent1] RSA 2048 / SHA-256 esperado; validade observada: 365 dias
+subject=CN=Agent1
+issuer=CN=Controller
+serial=01
+notBefore=2026-11-30 14:09:25Z
+notAfter=2027-11-30 14:09:25Z
+sha256 Fingerprint=A9:D8:10:45:64:47:44:E8:A9:36:BA:F4:58:7B:F1:CA:96:8C:DA:8C:12:47:25:F7:C1:A6:68:DA:50:FF:D1:BB
+X509v3 Basic Constraints: critical
+    CA:FALSE
+X509v3 Key Usage: critical
+    Digital Signature, Key Encipherment
+X509v3 Subject Key Identifier: 
+    6C:F4:03:F0:0F:5E:ED:3D:2D:09:9F:84:DC:B2:80:FA:6B:9E:2C:E4
+X509v3 Authority Key Identifier: 
+    1D:55:FE:19:A7:FE:8F:90:4B:E1:9F:B2:21:B2:60:E0:A6:90:48:E1
+[Agent2] RSA 2048 / SHA-256 esperado; validade observada: 365 dias
+subject=CN=Agent2
+issuer=CN=Controller
+serial=02
+notBefore=2026-11-30 14:09:26Z
+notAfter=2027-11-30 14:09:26Z
+sha256 Fingerprint=AD:78:E1:7F:CE:E7:25:6F:27:DC:EF:59:BF:1F:52:C2:24:FA:DF:D7:69:85:F6:CE:52:02:63:76:3D:08:1B:BC
+X509v3 Basic Constraints: critical
+    CA:FALSE
+X509v3 Key Usage: critical
+    Digital Signature, Key Encipherment
+X509v3 Subject Key Identifier: 
+    D8:4C:5B:33:0D:FE:70:1B:F0:2C:3F:DF:BD:7B:FD:C5:77:C6:C2:E2
+X509v3 Authority Key Identifier: 
+    1D:55:FE:19:A7:FE:8F:90:4B:E1:9F:B2:21:B2:60:E0:A6:90:48:E1

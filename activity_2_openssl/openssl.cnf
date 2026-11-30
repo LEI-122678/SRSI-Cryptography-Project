@@ -1,0 +1,40 @@
+[ ca ]
+default_ca = controller_ca
+
+[ controller_ca ]
+dir = $ENV::SRSI_CA_DIR
+database = $dir/index.txt
+serial = $dir/serial
+new_certs_dir = $dir/newcerts
+certificate = $dir/certs/controller.crt
+private_key = $dir/private/controller.key
+default_md = sha256
+default_days = 365
+policy = agent_policy
+x509_extensions = agent_cert
+copy_extensions = none
+unique_subject = yes
+
+[ agent_policy ]
+commonName = supplied
+
+[ req ]
+distinguished_name = lab_dn
+default_bits = 2048
+default_md = sha256
+string_mask = utf8only
+
+[ lab_dn ]
+commonName = Common Name
+
+[ controller_ca_extensions ]
+basicConstraints = critical,CA:TRUE,pathlen:0
+keyUsage = critical,keyCertSign,cRLSign
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+
+[ agent_cert ]
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always

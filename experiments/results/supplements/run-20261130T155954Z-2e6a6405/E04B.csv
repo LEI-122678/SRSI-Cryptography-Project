@@ -1,0 +1,7 @@
+sample,experiment,version,scenario,application_deliveries,agent1_counters,agent2_counters,normal_protocol_close,port_reopened,duplicate_wire_record
+1,E04B,V1,fresh_records_same_plaintext,6,,,True,True,not_tested
+1,E04B,V2,fresh_records_same_plaintext,6,"4,4","4,4",True,True,not_tested
+2,E04B,V1,fresh_records_same_plaintext,6,,,True,True,not_tested
+2,E04B,V2,fresh_records_same_plaintext,6,"4,4","4,4",True,True,not_tested
+3,E04B,V1,fresh_records_same_plaintext,6,,,True,True,not_tested
+3,E04B,V2,fresh_records_same_plaintext,6,"4,4","4,4",True,True,not_tested

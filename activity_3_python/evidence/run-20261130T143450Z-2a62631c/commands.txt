@@ -1,0 +1,3 @@
+python src/controller.py serve --initialize --store runtime\run-20261130T143450Z-2a62631c\Controller --port 0 --max-requests 2 --password-stdin --timeout 8
+python src/agent.py listen --store runtime\run-20261130T143450Z-2a62631c\Agent2 --port 0 --controller-port 11460 --accept-timeout 15 --demo --password-stdin --timeout 8
+python src/agent.py connect --store runtime\run-20261130T143450Z-2a62631c\Agent1 --port 11464 --controller-port 11460 --demo --password-stdin --timeout 8

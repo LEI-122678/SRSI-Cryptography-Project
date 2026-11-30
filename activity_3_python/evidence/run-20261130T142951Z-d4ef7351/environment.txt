@@ -1,0 +1,2 @@
+Python 3.14.3
+cryptography 50.0.2

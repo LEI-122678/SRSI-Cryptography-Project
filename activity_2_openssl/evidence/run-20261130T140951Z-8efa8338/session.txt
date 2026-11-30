@@ -1,0 +1,1 @@
+RSAES-PKCS1-v1_5; chave gerada por OpenSSL rand (128 bits, 32 caracteres hex ASCII). RSA encrypt exit=0; decrypt exit=0; envelope 256 bytes; igualdade: True

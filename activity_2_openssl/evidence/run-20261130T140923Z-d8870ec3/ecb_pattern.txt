@@ -1,0 +1,1 @@
+48 bytes de entrada; 64 cifrados; três primeiros blocos iguais: True; bloco de padding distinto: True

@@ -1,0 +1,5 @@
+Raiz: exit=0; runtime/run-20261130T140923Z-d8870ec3/Controller/certs/controller.crt: OK
+Agent1 CSR: exit=0; Certificate request self-signature verify OK; subject=CN=Agent1
+Agent2 CSR: exit=0; Certificate request self-signature verify OK; subject=CN=Agent2
+Agent1 valida Agent2: exit=0; runtime/run-20261130T140923Z-d8870ec3/Agent1/inbox/Agent2.crt: OK; subject=CN=Agent2
+Agent2 valida Agent1: exit=0; runtime/run-20261130T140923Z-d8870ec3/Agent2/inbox/Agent1.crt: OK; subject=CN=Agent1

@@ -1,0 +1,6 @@
+Local API: provision Controller V2 identity.
+Local API: create Agent key and authorize public SPKI for Agent1.
+Local API: create Agent key and authorize public SPKI for Agent2.
+python src/controller.py serve --initialize --store runtime\run-20261130T150122Z-2d194f6c\Controller --port 0 --max-requests 2 --password-stdin --timeout 8 --protocol v2
+python src/agent.py listen --store runtime\run-20261130T150122Z-2d194f6c\Agent2 --port 0 --controller-port 40479 --accept-timeout 15 --demo --password-stdin --timeout 8 --protocol v2
+python src/agent.py connect --store runtime\run-20261130T150122Z-2d194f6c\Agent1 --port 40514 --controller-port 40479 --demo --password-stdin --timeout 8 --protocol v2

@@ -1,0 +1,232 @@
+experiment,version,trial,scenario,expected,observed,count,unit
+E01,V1,1,bytes recuperados nos dois sentidos,14/14,14/14,14,mensagens
+E02,V1,1,blocos duplicados entre oito blocos de dados,7,7,7,blocos
+E02,V1,1,igualdade do texto cifrado em dois registos,igual,igual,1,eventos
+E02,V1,1,tamanho do frame,medir,297,297,B
+E03,V1,1,recuperada corretamente em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,1,texto alterado entregue em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,1,rejeição criptográfica em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,1,erro de formato UTF-8 em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,1,erro de padding em 32 vetores alterados,medir sem inferir integridade,32,32,vetores
+E03,V1,1,sessão no cabeçalho incorreta,rejeitado,rejeitado,1,eventos
+E03,V1,1,encerramento após alteração,fora do ensaio local,não medido,0,eventos
+E04,V1,1,segunda entrega do mesmo registo local,aceite,aceite,1,eventos
+E04,V1,1,contador de receção após repetição,inexistente,inexistente,1,eventos
+E04,V1,1,reação TCP a repetição,fora do ensaio local,não medida,0,eventos
+E05,V1,1,Agent1: certificado público válido,aceite,aceite,1,eventos
+E05,V1,1,Agent1: condição observada no fluxo,validação X.509 sem PSS,sem assinatura de sessão; gera segredo,1,eventos
+E05,V1,1,Agent2: certificado público válido,aceite,aceite,1,eventos
+E05,V1,1,Agent2: condição observada no fluxo,validação X.509 sem PSS,sem assinatura de sessão; recupera envelope RSA,1,eventos
+E05,V1,1,sessão completa com identidade simulada sem chave privada,não exercitada,não medida; comparação do verificador e do fluxo,0,eventos
+E06,V1,1,legítimo,aceite,aceite,1,eventos
+E06,V1,1,identificador fora da lista,rejeitado,rejeitado,1,eventos
+E06,V1,1,substituição após associação,rejeitado,rejeitado,1,eventos
+E06,V1,1,primeiro CSR válido de Agent1 com chave fora do provisionamento,aceite,aceite,1,eventos
+E07,V1,1,legítimo,aceite,aceite,1,eventos
+E07,V1,1,CA desconhecida,rejeitado,rejeitado,1,eventos
+E07,V1,1,expirado,rejeitado,rejeitado,1,eventos
+E07,V1,1,assinatura adulterada,rejeitado,rejeitado,1,eventos
+E07,V1,1,identidade inesperada,rejeitado,rejeitado,1,eventos
+E08,V1,1,registo de outra sessão no receptor,rejeitado,rejeitado,1,eventos
+E08,V1,1,cifragem nativa de duas sessões,distinta,distinta,1,eventos
+E08,V1,1,direção e sequência protegidas,inexistentes,inexistentes,1,eventos
+E09,V1,1,controlo legítimo no codec,aceite,aceite,1,eventos
+E09,V1,1,controlo inválido no codec,rejeitado,rejeitado,1,eventos
+E09,V1,1,autenticação do controlo,ausente,ausente,1,eventos
+E10,V1,1,versão própria,aceite,aceite,1,eventos
+E10,V1,1,versão incompatível no codec,rejeitado,rejeitado,1,eventos
+E11,V1,1,recuperação tardia da fixture pelo titular RSA,igual,igual,1,eventos
+E01,V2,1,bytes recuperados nos dois sentidos,14/14,14/14,14,mensagens
+E02,V2,1,blocos duplicados entre oito blocos de dados,0,0,0,blocos
+E02,V2,1,igualdade do texto cifrado em dois registos,diferente,diferente,1,eventos
+E02,V2,1,tamanho do frame,medir,351,351,B
+E03,V2,1,recuperada corretamente em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,1,texto alterado entregue em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,1,rejeição criptográfica em 32 vetores alterados,sem entrega V2,32,32,vetores
+E03,V2,1,erro de formato UTF-8 em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,1,erro de padding em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,1,sessão no cabeçalho incorreta,rejeitado,rejeitado,1,eventos
+E03,V2,1,encerramento após alteração,fora do ensaio local,não medido,0,eventos
+E04,V2,1,segunda entrega do mesmo registo local,rejeitado,rejeitado,1,eventos
+E04,V2,1,contador de receção após repetição,1,1,1,eventos
+E04,V2,1,reação TCP a repetição,fora do ensaio local,não medida,0,eventos
+E05,V2,1,Agent1: certificado público válido,aceite,aceite,1,eventos
+E05,V2,1,Agent1: assinatura PSS válida,aceite,aceite,1,eventos
+E05,V2,1,Agent1: comprovação ausente no verificador,rejeitado,rejeitado,1,eventos
+E05,V2,1,Agent2: certificado público válido,aceite,aceite,1,eventos
+E05,V2,1,Agent2: assinatura PSS válida,aceite,aceite,1,eventos
+E05,V2,1,Agent2: comprovação ausente no verificador,rejeitado,rejeitado,1,eventos
+E05,V2,1,sessão completa com identidade simulada sem chave privada,não exercitada,não medida; comparação do verificador e do fluxo,0,eventos
+E06,V2,1,legítimo,aceite,aceite,1,eventos
+E06,V2,1,identificador fora da lista,rejeitado,rejeitado,1,eventos
+E06,V2,1,substituição após associação,rejeitado,rejeitado,1,eventos
+E06,V2,1,primeiro CSR válido de Agent1 com chave fora do provisionamento,rejeitado,rejeitado,1,eventos
+E07,V2,1,legítimo,aceite,aceite,1,eventos
+E07,V2,1,CA desconhecida,rejeitado,rejeitado,1,eventos
+E07,V2,1,expirado,rejeitado,rejeitado,1,eventos
+E07,V2,1,assinatura adulterada,rejeitado,rejeitado,1,eventos
+E07,V2,1,identidade inesperada,rejeitado,rejeitado,1,eventos
+E08,V2,1,registo de outra sessão no receptor,rejeitado,rejeitado,1,eventos
+E08,V2,1,cifragem nativa de duas sessões,distinta,distinta,1,eventos
+E08,V2,1,direção inválida,rejeitado,rejeitado,1,eventos
+E08,V2,1,sequência inesperada,rejeitado,rejeitado,1,eventos
+E09,V2,1,controlo alterado no verificador,rejeitado,rejeitado,1,eventos
+E09,V2,1,controlo legítimo no verificador,aceite,aceite,1,eventos
+E10,V2,1,versão própria,aceite,aceite,1,eventos
+E10,V2,1,versão incompatível no codec,rejeitado,rejeitado,1,eventos
+E10,V2,1,contexto de negociação diferente,rejeitado,rejeitado,1,eventos
+E11,V2,1,recuperação tardia da fixture pelo titular RSA,igual,igual,1,eventos
+E01,V2,2,bytes recuperados nos dois sentidos,14/14,14/14,14,mensagens
+E02,V2,2,blocos duplicados entre oito blocos de dados,0,0,0,blocos
+E02,V2,2,igualdade do texto cifrado em dois registos,diferente,diferente,1,eventos
+E02,V2,2,tamanho do frame,medir,351,351,B
+E03,V2,2,recuperada corretamente em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,2,texto alterado entregue em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,2,rejeição criptográfica em 32 vetores alterados,sem entrega V2,32,32,vetores
+E03,V2,2,erro de formato UTF-8 em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,2,erro de padding em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,2,sessão no cabeçalho incorreta,rejeitado,rejeitado,1,eventos
+E03,V2,2,encerramento após alteração,fora do ensaio local,não medido,0,eventos
+E04,V2,2,segunda entrega do mesmo registo local,rejeitado,rejeitado,1,eventos
+E04,V2,2,contador de receção após repetição,1,1,1,eventos
+E04,V2,2,reação TCP a repetição,fora do ensaio local,não medida,0,eventos
+E05,V2,2,Agent1: certificado público válido,aceite,aceite,1,eventos
+E05,V2,2,Agent1: assinatura PSS válida,aceite,aceite,1,eventos
+E05,V2,2,Agent1: comprovação ausente no verificador,rejeitado,rejeitado,1,eventos
+E05,V2,2,Agent2: certificado público válido,aceite,aceite,1,eventos
+E05,V2,2,Agent2: assinatura PSS válida,aceite,aceite,1,eventos
+E05,V2,2,Agent2: comprovação ausente no verificador,rejeitado,rejeitado,1,eventos
+E05,V2,2,sessão completa com identidade simulada sem chave privada,não exercitada,não medida; comparação do verificador e do fluxo,0,eventos
+E06,V2,2,legítimo,aceite,aceite,1,eventos
+E06,V2,2,identificador fora da lista,rejeitado,rejeitado,1,eventos
+E06,V2,2,substituição após associação,rejeitado,rejeitado,1,eventos
+E06,V2,2,primeiro CSR válido de Agent1 com chave fora do provisionamento,rejeitado,rejeitado,1,eventos
+E07,V2,2,legítimo,aceite,aceite,1,eventos
+E07,V2,2,CA desconhecida,rejeitado,rejeitado,1,eventos
+E07,V2,2,expirado,rejeitado,rejeitado,1,eventos
+E07,V2,2,assinatura adulterada,rejeitado,rejeitado,1,eventos
+E07,V2,2,identidade inesperada,rejeitado,rejeitado,1,eventos
+E08,V2,2,registo de outra sessão no receptor,rejeitado,rejeitado,1,eventos
+E08,V2,2,cifragem nativa de duas sessões,distinta,distinta,1,eventos
+E08,V2,2,direção inválida,rejeitado,rejeitado,1,eventos
+E08,V2,2,sequência inesperada,rejeitado,rejeitado,1,eventos
+E09,V2,2,controlo alterado no verificador,rejeitado,rejeitado,1,eventos
+E09,V2,2,controlo legítimo no verificador,aceite,aceite,1,eventos
+E10,V2,2,versão própria,aceite,aceite,1,eventos
+E10,V2,2,versão incompatível no codec,rejeitado,rejeitado,1,eventos
+E10,V2,2,contexto de negociação diferente,rejeitado,rejeitado,1,eventos
+E11,V2,2,recuperação tardia da fixture pelo titular RSA,igual,igual,1,eventos
+E01,V1,2,bytes recuperados nos dois sentidos,14/14,14/14,14,mensagens
+E02,V1,2,blocos duplicados entre oito blocos de dados,7,7,7,blocos
+E02,V1,2,igualdade do texto cifrado em dois registos,igual,igual,1,eventos
+E02,V1,2,tamanho do frame,medir,297,297,B
+E03,V1,2,recuperada corretamente em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,2,texto alterado entregue em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,2,rejeição criptográfica em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,2,erro de formato UTF-8 em 32 vetores alterados,medir sem inferir integridade,1,1,vetores
+E03,V1,2,erro de padding em 32 vetores alterados,medir sem inferir integridade,31,31,vetores
+E03,V1,2,sessão no cabeçalho incorreta,rejeitado,rejeitado,1,eventos
+E03,V1,2,encerramento após alteração,fora do ensaio local,não medido,0,eventos
+E04,V1,2,segunda entrega do mesmo registo local,aceite,aceite,1,eventos
+E04,V1,2,contador de receção após repetição,inexistente,inexistente,1,eventos
+E04,V1,2,reação TCP a repetição,fora do ensaio local,não medida,0,eventos
+E05,V1,2,Agent1: certificado público válido,aceite,aceite,1,eventos
+E05,V1,2,Agent1: condição observada no fluxo,validação X.509 sem PSS,sem assinatura de sessão; gera segredo,1,eventos
+E05,V1,2,Agent2: certificado público válido,aceite,aceite,1,eventos
+E05,V1,2,Agent2: condição observada no fluxo,validação X.509 sem PSS,sem assinatura de sessão; recupera envelope RSA,1,eventos
+E05,V1,2,sessão completa com identidade simulada sem chave privada,não exercitada,não medida; comparação do verificador e do fluxo,0,eventos
+E06,V1,2,legítimo,aceite,aceite,1,eventos
+E06,V1,2,identificador fora da lista,rejeitado,rejeitado,1,eventos
+E06,V1,2,substituição após associação,rejeitado,rejeitado,1,eventos
+E06,V1,2,primeiro CSR válido de Agent1 com chave fora do provisionamento,aceite,aceite,1,eventos
+E07,V1,2,legítimo,aceite,aceite,1,eventos
+E07,V1,2,CA desconhecida,rejeitado,rejeitado,1,eventos
+E07,V1,2,expirado,rejeitado,rejeitado,1,eventos
+E07,V1,2,assinatura adulterada,rejeitado,rejeitado,1,eventos
+E07,V1,2,identidade inesperada,rejeitado,rejeitado,1,eventos
+E08,V1,2,registo de outra sessão no receptor,rejeitado,rejeitado,1,eventos
+E08,V1,2,cifragem nativa de duas sessões,distinta,distinta,1,eventos
+E08,V1,2,direção e sequência protegidas,inexistentes,inexistentes,1,eventos
+E09,V1,2,controlo legítimo no codec,aceite,aceite,1,eventos
+E09,V1,2,controlo inválido no codec,rejeitado,rejeitado,1,eventos
+E09,V1,2,autenticação do controlo,ausente,ausente,1,eventos
+E10,V1,2,versão própria,aceite,aceite,1,eventos
+E10,V1,2,versão incompatível no codec,rejeitado,rejeitado,1,eventos
+E11,V1,2,recuperação tardia da fixture pelo titular RSA,igual,igual,1,eventos
+E01,V1,3,bytes recuperados nos dois sentidos,14/14,14/14,14,mensagens
+E02,V1,3,blocos duplicados entre oito blocos de dados,7,7,7,blocos
+E02,V1,3,igualdade do texto cifrado em dois registos,igual,igual,1,eventos
+E02,V1,3,tamanho do frame,medir,297,297,B
+E03,V1,3,recuperada corretamente em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,3,texto alterado entregue em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,3,rejeição criptográfica em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,3,erro de formato UTF-8 em 32 vetores alterados,medir sem inferir integridade,0,0,vetores
+E03,V1,3,erro de padding em 32 vetores alterados,medir sem inferir integridade,32,32,vetores
+E03,V1,3,sessão no cabeçalho incorreta,rejeitado,rejeitado,1,eventos
+E03,V1,3,encerramento após alteração,fora do ensaio local,não medido,0,eventos
+E04,V1,3,segunda entrega do mesmo registo local,aceite,aceite,1,eventos
+E04,V1,3,contador de receção após repetição,inexistente,inexistente,1,eventos
+E04,V1,3,reação TCP a repetição,fora do ensaio local,não medida,0,eventos
+E05,V1,3,Agent1: certificado público válido,aceite,aceite,1,eventos
+E05,V1,3,Agent1: condição observada no fluxo,validação X.509 sem PSS,sem assinatura de sessão; gera segredo,1,eventos
+E05,V1,3,Agent2: certificado público válido,aceite,aceite,1,eventos
+E05,V1,3,Agent2: condição observada no fluxo,validação X.509 sem PSS,sem assinatura de sessão; recupera envelope RSA,1,eventos
+E05,V1,3,sessão completa com identidade simulada sem chave privada,não exercitada,não medida; comparação do verificador e do fluxo,0,eventos
+E06,V1,3,legítimo,aceite,aceite,1,eventos
+E06,V1,3,identificador fora da lista,rejeitado,rejeitado,1,eventos
+E06,V1,3,substituição após associação,rejeitado,rejeitado,1,eventos
+E06,V1,3,primeiro CSR válido de Agent1 com chave fora do provisionamento,aceite,aceite,1,eventos
+E07,V1,3,legítimo,aceite,aceite,1,eventos
+E07,V1,3,CA desconhecida,rejeitado,rejeitado,1,eventos
+E07,V1,3,expirado,rejeitado,rejeitado,1,eventos
+E07,V1,3,assinatura adulterada,rejeitado,rejeitado,1,eventos
+E07,V1,3,identidade inesperada,rejeitado,rejeitado,1,eventos
+E08,V1,3,registo de outra sessão no receptor,rejeitado,rejeitado,1,eventos
+E08,V1,3,cifragem nativa de duas sessões,distinta,distinta,1,eventos
+E08,V1,3,direção e sequência protegidas,inexistentes,inexistentes,1,eventos
+E09,V1,3,controlo legítimo no codec,aceite,aceite,1,eventos
+E09,V1,3,controlo inválido no codec,rejeitado,rejeitado,1,eventos
+E09,V1,3,autenticação do controlo,ausente,ausente,1,eventos
+E10,V1,3,versão própria,aceite,aceite,1,eventos
+E10,V1,3,versão incompatível no codec,rejeitado,rejeitado,1,eventos
+E11,V1,3,recuperação tardia da fixture pelo titular RSA,igual,igual,1,eventos
+E01,V2,3,bytes recuperados nos dois sentidos,14/14,14/14,14,mensagens
+E02,V2,3,blocos duplicados entre oito blocos de dados,0,0,0,blocos
+E02,V2,3,igualdade do texto cifrado em dois registos,diferente,diferente,1,eventos
+E02,V2,3,tamanho do frame,medir,351,351,B
+E03,V2,3,recuperada corretamente em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,3,texto alterado entregue em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,3,rejeição criptográfica em 32 vetores alterados,sem entrega V2,32,32,vetores
+E03,V2,3,erro de formato UTF-8 em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,3,erro de padding em 32 vetores alterados,sem entrega V2,0,0,vetores
+E03,V2,3,sessão no cabeçalho incorreta,rejeitado,rejeitado,1,eventos
+E03,V2,3,encerramento após alteração,fora do ensaio local,não medido,0,eventos
+E04,V2,3,segunda entrega do mesmo registo local,rejeitado,rejeitado,1,eventos
+E04,V2,3,contador de receção após repetição,1,1,1,eventos
+E04,V2,3,reação TCP a repetição,fora do ensaio local,não medida,0,eventos
+E05,V2,3,Agent1: certificado público válido,aceite,aceite,1,eventos
+E05,V2,3,Agent1: assinatura PSS válida,aceite,aceite,1,eventos
+E05,V2,3,Agent1: comprovação ausente no verificador,rejeitado,rejeitado,1,eventos
+E05,V2,3,Agent2: certificado público válido,aceite,aceite,1,eventos
+E05,V2,3,Agent2: assinatura PSS válida,aceite,aceite,1,eventos
+E05,V2,3,Agent2: comprovação ausente no verificador,rejeitado,rejeitado,1,eventos
+E05,V2,3,sessão completa com identidade simulada sem chave privada,não exercitada,não medida; comparação do verificador e do fluxo,0,eventos
+E06,V2,3,legítimo,aceite,aceite,1,eventos
+E06,V2,3,identificador fora da lista,rejeitado,rejeitado,1,eventos
+E06,V2,3,substituição após associação,rejeitado,rejeitado,1,eventos
+E06,V2,3,primeiro CSR válido de Agent1 com chave fora do provisionamento,rejeitado,rejeitado,1,eventos
+E07,V2,3,legítimo,aceite,aceite,1,eventos
+E07,V2,3,CA desconhecida,rejeitado,rejeitado,1,eventos
+E07,V2,3,expirado,rejeitado,rejeitado,1,eventos
+E07,V2,3,assinatura adulterada,rejeitado,rejeitado,1,eventos
+E07,V2,3,identidade inesperada,rejeitado,rejeitado,1,eventos
+E08,V2,3,registo de outra sessão no receptor,rejeitado,rejeitado,1,eventos
+E08,V2,3,cifragem nativa de duas sessões,distinta,distinta,1,eventos
+E08,V2,3,direção inválida,rejeitado,rejeitado,1,eventos
+E08,V2,3,sequência inesperada,rejeitado,rejeitado,1,eventos
+E09,V2,3,controlo alterado no verificador,rejeitado,rejeitado,1,eventos
+E09,V2,3,controlo legítimo no verificador,aceite,aceite,1,eventos
+E10,V2,3,versão própria,aceite,aceite,1,eventos
+E10,V2,3,versão incompatível no codec,rejeitado,rejeitado,1,eventos
+E10,V2,3,contexto de negociação diferente,rejeitado,rejeitado,1,eventos
+E11,V2,3,recuperação tardia da fixture pelo titular RSA,igual,igual,1,eventos

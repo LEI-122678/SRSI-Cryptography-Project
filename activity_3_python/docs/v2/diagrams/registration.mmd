@@ -1,0 +1,20 @@
+---
+config:
+  look: classic
+  themeCSS: ".actor { filter: none !important; } .messageText { paint-order: stroke fill; stroke: #fff !important; stroke-width: 6px; stroke-linejoin: round; }"
+  sequence:
+    messageMargin: 27
+---
+sequenceDiagram
+    participant O as Operador
+    participant A as Agent
+    participant C as Controller
+    A->>A: Gerar RSA e cifrar a chave privada
+    A-->>O: Impressão digital SHA-256 do SPKI
+    O->>C: Autorizar identidade e SPKI por via local
+    O->>A: Provisionar raiz por via local
+    A->>C: REGISTER_REQUEST com CSR
+    C->>C: Verificar CN, assinatura e SPKI autorizado
+    C->>C: Emitir e guardar certificado
+    C->>A: REGISTER_RESPONSE com certificado e raiz
+    A->>A: Verificar raiz, certificado e chave local

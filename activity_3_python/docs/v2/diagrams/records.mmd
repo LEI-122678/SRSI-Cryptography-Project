@@ -1,0 +1,20 @@
+---
+config:
+  look: classic
+  themeCSS: ".actor { filter: none !important; } .messageText { paint-order: stroke fill; stroke: #fff !important; stroke-width: 6px; stroke-linejoin: round; }"
+  sequence:
+    messageMargin: 27
+---
+sequenceDiagram
+    participant A as Agent1
+    participant B as Agent2
+    Note over A,B: Após autenticação e confirmação mútua
+    B->>A: ENCRYPTED_MESSAGE, B → A, sequência 0
+    A->>A: Validar contexto e tag antes de avançar
+    A->>B: ENCRYPTED_MESSAGE, A → B, sequência 0
+    B->>B: Validar contexto e tag antes de avançar
+    Note over A,B: Repetir por turnos com contadores próprios
+    B->>A: CLOSE autenticado, próximo contador B
+    A->>A: Validar controlo e avançar
+    A->>B: CLOSE_ACK autenticado, próximo contador A
+    B->>B: Validar controlo e terminar

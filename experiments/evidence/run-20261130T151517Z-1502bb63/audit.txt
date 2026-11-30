@@ -1,0 +1,3 @@
+33874 medições em 95 grupos. Média, mediana, desvio-padrão amostral, mínimo, máximo, P95 e IQR independentemente conferidos.
+Quatro demonstrações completas em processos independentes. Validado o fecho e a reabertura das portas.
+E01–E11: 231 linhas de observação agregáveis.
